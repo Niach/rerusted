@@ -204,6 +204,16 @@ impl Replica {
         void
     }
 
+    /// The team key named `id`, if this device holds it (#RUST-48).
+    ///
+    /// For a layer that seals its own values under the team's epochs, so
+    /// that what [`TeamLog::history`] keeps in memory is ciphertext: `ekeys`
+    /// derives one key per item from it. Whoever calls this holds the key
+    /// in memory; it is never written anywhere by this crate.
+    pub fn team_key(&self, team: TeamId, id: KeyId) -> Option<TeamKey> {
+        self.teams.get(&team)?.keys.get(&id).copied()
+    }
+
     fn height(&self, device: DeviceId) -> u64 {
         self.logs.get(&device).map_or(0, |log| log.len() as u64)
     }

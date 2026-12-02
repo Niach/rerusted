@@ -1236,6 +1236,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "ekeys"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "chacha20poly1305 0.11.0",
+ "ed25519-dalek 3.0.0",
+ "getrandom 0.4.3",
+ "hmac 0.13.0",
+ "identity",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2 0.11.1",
+ "teamlog",
+ "zeroize",
+]
+
+[[package]]
 name = "elliptic-curve"
 version = "0.14.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

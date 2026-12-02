@@ -1,0 +1,59 @@
+{
+  "about": "The items every other fixture of ekeys refers to by name. Test values only. A value is {\"text\": …} or {\"hex\": …}. `expect` is what the provider's metadata must say after the put.",
+  "items": [
+    {
+      "name": "github-token",
+      "kind": "token",
+      "scope": "user",
+      "hosts": ["github.com"],
+      "labels": ["git"],
+      "username": "x-access-token",
+      "value": { "text": "ghp_fixture_token_0001" },
+      "expect": { "revision": 1 }
+    },
+    {
+      "name": "gitlab-login",
+      "kind": "login",
+      "scope": "user",
+      "hosts": ["gitlab.example.com"],
+      "username": "danny-test",
+      "value": { "text": "correct horse battery staple" },
+      "expect": { "revision": 1 }
+    },
+    {
+      "name": "deploy-key",
+      "kind": "ssh_key",
+      "scope": "user",
+      "labels": ["deploy"],
+      "value": { "hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60" },
+      "expect": {
+        "revision": 1,
+        "public": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINdamAGCsQq31Uv+08lkBzoO4XLz2qYjJa8CGmj3B1Ea"
+      }
+    },
+    {
+      "name": "aws-totp",
+      "kind": "totp",
+      "scope": "user",
+      "totp": { "digits": 8, "period": 30, "algorithm": "sha1" },
+      "value": { "text": "12345678901234567890" },
+      "expect": { "revision": 1 }
+    },
+    {
+      "name": "ci-deploy-token",
+      "kind": "token",
+      "scope": "user",
+      "hosts": ["registry.example.com"],
+      "labels": ["ci"],
+      "value": { "text": "reg_fixture_0002" },
+      "expect": { "revision": 1 }
+    },
+    {
+      "name": "recovery-codes",
+      "kind": "note",
+      "scope": "local",
+      "value": { "text": "1111-2222\n3333-4444" },
+      "expect": { "revision": 1 }
+    }
+  ]
+}
