@@ -19,6 +19,8 @@ use identity::{Replica, certificate, keys};
 use serde_json::Value as Json;
 use teamlog::{DeviceId, TeamId, TeamLog};
 
+pub mod keepassxc;
+
 pub fn fixture(name: &str) -> Json {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../fixtures/ekeys")

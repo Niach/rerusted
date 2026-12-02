@@ -120,6 +120,9 @@ Every decision taken and every open question, each with its date and source issu
 | 2026-12-02 | The local vault's spaces are team logs: the user space is a team of the user's own devices, a team item lives in its team's log, a local item on the device. Its epoch keys are the log's team keys; `Replica::team_key` hands them to `ekeys`, which derives one key per item revision, so that what the log keeps decrypted in memory is metadata and ciphertext. | #RUST-48 |
 | 2026-12-02 | A removal rotates the epoch through the log; the device that removes re-seals the space's items under the new key and marks them exposed. The removed device keeps what it could read, so exposed values are to be rotated by the person. | #RUST-48 |
 | 2026-12-02 | Policy: default deny, a deny rule beats every allow, an allow without a prompt beats one with. Reveal is for a person only and always asks the sealed prompt. Every attempt is recorded before the value is used; without a record nothing is used. | #RUST-48 |
+| 2026-12-02 | The KeePassXC provider speaks the browser-integration protocol straight to KeePassXC's socket (bare JSON; no `keepassxc-proxy`), with NaCl `crypto_box` from the pure-Rust `crypto_box` 0.9 crate. It is read-only: `list` asks `get-logins` for the hosts it is configured with, since the protocol has no "list all"; items are `login`s, `local`, bound to those hosts, with the entry UUID as id. | #RUST-48 |
+| 2026-12-02 | The KeePassXC association (name and id key) belongs to the caller, who persists it; the provider never writes it anywhere. An answer must carry the request's nonce + 1 outside and inside, so a replayed answer is refused. | #RUST-48 |
+| 2026-12-02 | No TOTP from KeePassXC: `get-totp` hands out the current code, not the secret a `totp` item needs. The test against a real KeePassXC seeds the association in the throwaway database's custom data, since the confirmation dialog cannot be clicked headless. | #RUST-48 |
 
 ## Open questions
 

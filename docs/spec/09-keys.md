@@ -1,6 +1,6 @@
 # Spec: Keys (crate `ekeys`)
 
-Status: draft, steps 1–3 built
+Status: draft, steps 1–4 built
 Source: #RUST-48
 
 One end-to-end encrypted credential store, linked the same way into eDE, Rerusted, Exponential desktop and the CLI daemon. Providers are swappable modules behind one interface. The product is called **Keys**; the crate is `ekeys` (decided 2026-12-02). It works P2P only: no server is needed, and a server, when one is used, relays or backs up sealed blobs and sees neither values nor names.
@@ -29,7 +29,7 @@ flowchart LR
   prompt["sealed prompt (eDE)"]
   subgraph providers["providers, in lookup order"]
     vault["Local vault (E2E, P2P)"]
-    kp["KeePassXC (browser protocol)"]
+    kp["KeePassXC (browser protocol, read-only)"]
     bw["Bitwarden (MCP, later)"]
     os["OS keyring (later)"]
   end
@@ -123,6 +123,19 @@ The default provider: end-to-end encrypted, P2P only.
 - **Removing a device rotates the epoch.** Revoking one of the user's devices (or removing a member from a team space) makes the log rotate the team key; the device that did it re-seals every item of that space under the new epoch. The removed device keeps what it had already been able to read: a revoked device's values are to be rotated, which the vault marks (`exposed` list) but cannot do by itself.
 - **Sync** is the team log's: heights and entries over any transport (eNet/iroh later). Restoring a vault from the entries and the device seed gives the same items.
 
+## KeePassXC provider
+
+Read-only logins from a running KeePassXC (`ekeys::keepassxc`), through the browser-integration protocol that KeePassXC-Browser speaks. Fixture: `keepassxc.json`, computed with PyNaCl by `crates/ekeys/tests/vectors/keepassxc.py`; the provider must send those bytes exactly.
+
+- **Transport.** KeePassXC 2.7 and later listen on `$XDG_RUNTIME_DIR/app/org.keepassxc.KeePassXC/org.keepassxc.KeePassXC.BrowserServer`. On that socket a message is bare JSON, one object after another; the 4-byte length prefix of native messaging is only between a browser and `keepassxc-proxy`, which this crate does not need. The caller picks the socket: the crate reads no environment. A `Transport` (send, receive, reset) carries whole messages, so the protocol logic is tested without a socket. KeePassXC may push a notification (`database-locked`, `database-unlocked`) before an answer; it is skipped by its `action`.
+- **Session.** Per connection: `change-public-keys` in the clear with a new X25519 key, a client id and a nonce; KeePassXC answers with its key. Every later message is sealed with NaCl `crypto_box` (X25519, XSalsa20-Poly1305). A request carries nonce `n`; its answer must carry `n + 1` (little-endian increment) outside and inside the sealed part, or it is refused (a replayed answer does not open). The next request takes `n + 2`.
+- **Association.** `associate` sends a new id key; KeePassXC asks the person to confirm and name it, and keeps the id key in the database's custom data as `KPXC_BROWSER_<name>`. The association (`{"id", "key"}`, the key in base64) is the caller's to persist: the provider returns it and takes it back (`with_association`), and writes nothing anywhere. Whoever holds it may ask for logins while the database is open, so it is as secret as a password. Each new connection checks it with `test-associate`.
+- **Items.** The protocol has no "list all": `list` asks `get-logins` for `https://<host>` for each host the provider is configured with. An item's id is the entry's UUID (lower-case hex), its kind `login`, its scope `local`, its `username` the entry's user name, its `hosts` the configured hosts it was returned for (KeePassXC does not send the entry's URL). `get` asks the item's first host again and returns the password. "No logins found" (error 15) is an empty answer; a locked database (error 1) or any other error makes the provider unavailable for that call, and the session is dropped.
+- **Watch** polls `list` and diffs it against the last poll: added, updated (another name, user name or hosts, or another password: compared by a salted hash that stays in memory), removed. A revision starts at 1 and counts the updates this provider saw; `updated` is 0, since KeePassXC does not say.
+- **Read-only.** `info().writable` is false; `put` answers `read_only`, and so do `put` and `rotate` through the core.
+- **Not used:** `get-totp` returns the current code, not the shared secret, which a `totp` item needs, so TOTP entries are not offered. KeePassXC 2.8's `get-database-entries` lists every entry, but only behind a setting the person must turn on; a later option.
+- **Headless test.** `tests/keepassxc_real.rs` (ignored by default) starts a KeePassXC on a throwaway database with its own `HOME`, XDG directories, `TMPDIR` and user name, `QT_QPA_PLATFORM=offscreen`, `--minimized` (showing its window crashes KeePassXC 2.8.0 offscreen) and no session bus, in a short directory (a socket path must fit the 108 bytes of `sun_path`). The `associate` dialog cannot be clicked headless, so the database is imported from XML that already holds the association in its custom data; `AlwaysAllowAccess` in the throwaway config confirms access to entries.
+
 ## Consumers (stubs)
 
 - **git credential helper** (`consumers::git`): reads git's `key=value` lines; `get` asks for the target `remote:<host>/<path>` (or `host:<host>` without a path), finds a `login` or `token` in lookup order and writes `username` and `password`. `store` and `erase` are ignored: Keys is changed through `put`, not by git. A coding agent's shell can run `git credential fill`; until tokens are injected at the network edge, a rule that lets an agent `use` a token lets it read it.
@@ -130,7 +143,7 @@ The default provider: end-to-end encrypted, P2P only.
 
 ## Not yet
 
-- OS keyring and Bitwarden providers; the KeePassXC provider (read-only first) follows in its own PR.
+- OS keyring and Bitwarden providers; writing to KeePassXC (`set-login`), and its TOTP secrets.
 - The sealed prompt itself, on eDE; the Secret Service and NetworkManager agent.
 - CI secrets sealed to the runner's install key.
 - Hardware unlock (TPM, FIDO2 hmac-secret); locking memory against swap.

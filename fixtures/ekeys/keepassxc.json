@@ -1,0 +1,216 @@
+{
+  "about": "KeePassXC browser-protocol exchanges, in order, for a provider configured with the hosts below. `sessions` are the client keys of each new connection, in order; the server's key is a0 a1 … bf. Each step is one provider call: `messages` are what the provider must send (`send`, exactly) and what KeePassXC answers (`receive`); `plain` is the sealed part, for reading. Computed with PyNaCl by crates/ekeys/tests/vectors/keepassxc.py.",
+  "hosts": [
+    "login.example.test",
+    "other.example.test"
+  ],
+  "sessions": [
+    {
+      "secret": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "client_id": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ",
+      "nonce": "000000000000000000000000000000000000000000000000"
+    },
+    {
+      "secret": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+      "client_id": "CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK",
+      "nonce": "feff07070707070707070707070707070707070707070707"
+    }
+  ],
+  "id_key": "Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=",
+  "steps": [
+    {
+      "about": "associate: change-public-keys, then associate; the person confirmed and named it",
+      "call": "associate",
+      "messages": [
+        {
+          "send": "{\"action\":\"change-public-keys\",\"publicKey\":\"B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9/AsrhtHHw=\",\"nonce\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"clientID\":\"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ\"}"
+        },
+        {
+          "receive": "{\"action\":\"change-public-keys\",\"nonce\":\"AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"publicKey\":\"YFpyXSpK3+6xop4X7dYhwbdZPujNvESsbEq24vgF0jw=\",\"success\":\"true\",\"version\":\"2.8.0\"}"
+        },
+        {
+          "send": "{\"action\":\"associate\",\"message\":\"FPIOt+sVHrvt8r3wcxGVlUKaWxLHW+Z42tmVeOlgpqhuYff1BILKpgDRjBnG1noZhp8AjToT2bx4VhYGkBq6GQWDDBThnnUoW7zr9TzG6mjr92KAGdnHNPHW6oGOW8cGkriCPSFVhOW8alhBI6NDz+2aInrpcAePwx3FoxQiSsa8Tl9i1Tr7hBg5+kAgW36reJQ=\",\"nonce\":\"AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"clientID\":\"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ\"}",
+          "plain": "{\"action\":\"associate\",\"key\":\"B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9/AsrhtHHw=\",\"idKey\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}"
+        },
+        {
+          "receive": "{\"action\":\"associate\",\"message\":\"XX3/DwW7h0NrYwS3AmqAabSWM5fzeuj/LjRWaIdDcKWr5qud11eaZkxJTVKaNjSZvHGwLZtEhUPrYWg2KSuKpXjajNFJPNwfSrFl5at6y8METGarn/8Vv6IY8+SV4M3qEVYdDqUqZrx0ps+ZKKAsL4bZg+QGDrOskjTXiBysqU6MzFwVO5tzLa3YMVO3o4CytfUOGYBFBH96xGCShr1Enau0+1+IV8trkptjgQwfIS44F+VPFrY5O+Y8AejsYds6hjyuH97W4/ADmEeplSt/MNmsITQj/2VOMxY=\",\"nonce\":\"AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+          "plain": "{\n    \"hash\": \"015a198ef7f44f5e19aeee0c127af5e0fdc1862da849ed87f70ec7138c6055d1\",\n    \"id\": \"ekeys-test\",\n    \"nonce\": \"AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n    \"success\": \"true\",\n    \"version\": \"2.8.0\"\n}"
+        }
+      ],
+      "expect": {
+        "ok": {
+          "id": "ekeys-test",
+          "key": "Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8="
+        }
+      }
+    },
+    {
+      "about": "list: the session is open, one get-logins per host; a UUID is lower-cased; B on both hosts",
+      "call": "list",
+      "messages": [
+        {
+          "send": "{\"action\":\"get-logins\",\"message\":\"qkeqYpZtTArdol1q9JuVPjQzzs4tytnFmeO06961Ur73HDwjgV+uKRl9pAyoAn2PWCm7ztekt956h6EkKW7I8ZpDtVOiyrng8QvYfmfzM5qWetO2qgwlDUa1Y20HJG8gi4O/34A/8sLz0H8/FIl3E/yaFhDj/BiJhfP5qRkRpfXYGU9cmqVUebGSQkOsJ8KIcYC13SeOqILO3Yez\",\"nonce\":\"BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"clientID\":\"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ\"}",
+          "plain": "{\"action\":\"get-logins\",\"url\":\"https://login.example.test\",\"keys\":[{\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}]}"
+        },
+        {
+          "receive": "{\"action\":\"get-logins\",\"message\":\"CEduFFWG3unRGTSNUgPm56a3D3uaryBtXWb9Ho+NxPrQrqEW/eDvN2KSwtDcJRCIY8V0KdAr6hruPNKFPS1Hl9P9n20aLp1h8RmyHW2dAP89L52HdJ5h76Bcb8YOXJY712rmn9VjMRpuD4W4ehJrDUVW0JBXwb20oO5kh2UDY+7O8IZwiYlVaDghQg3Ww1xgmyWE9Pa3OP+wnl1cQgeyyENIfIIA0C1lZbzcuNJoADqu/8pokU3fmdXYWoUZNyCGlDdQ8tHZXmHGKpLc8q4ApXSiMwW0HpSuIE/P+jxG4LxHAJudlUMLxj7ZYaP9TMRVs+p0y1GmGxvrC0MlpLh6JreMef0H+c1LyWbuhzwDDrsFjdWrwONK80yxIZ+ve14kCulg7dsGKFfy4j5qqwl28BnhPB4M0uSBNunWTkik0eSNY4WnjbP8Pc1uxbWFsfOXSf2mzaiPW6xz2x2va7E138rYYApCBqbjy33it/Lu9mGX1SA/OpTsXNxJ+2Ovlp2wS+IMSpg8hwIyUsA1OUmSAhm014FLQGGHZmtkPcMMSAE755nv7KgWCcjJk5kiHki3mGbrQNUnM+gWd+JIxLJoU3FIIUPbqjXQsVl6jG8ETBXYgUG4M2kWV8BI5RwpyAVrDEZl0yM/V+wwkgJwUQJMlV/OfJG8eGeZgACKM3fi5PahHRcRdWT4bWZuZyjc7/gkRINhljFHxiaOO85Lh3igIQA0QFD957LtmjaLjbk8esGGVOkSwaZ9k/joNAESPc4p5FWVbtlaNUiEN6W5Png9rVUOdCdKK1Q90O1cl/06NwGQ/B6RaHPiOS08qRRt+DJp2rTIfZz1hSR7KLpn9pdGtlxpyy/B5oijRiKDfVGajzgRqOrB8+I+Xc/GJGHDOOxiyZ1SGUBZmmn4gYnqqGVHgldtlgnOO1q01MwMPmzuVJyQitVQZcq3AelRecEbAYo/8v/yOsDGyWR/0+UXB18KQHSE\",\"nonce\":\"BQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+          "plain": "{\n    \"count\": 2,\n    \"entries\": [\n        {\n            \"group\": \"Root\",\n            \"login\": \"alice\",\n            \"name\": \"Example login\",\n            \"password\": \"fake-password-1\",\n            \"stringFields\": [],\n            \"uuid\": \"A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1\"\n        },\n        {\n            \"group\": \"Root\",\n            \"login\": \"bob\",\n            \"name\": \"Shared login\",\n            \"password\": \"fake-password-2\",\n            \"stringFields\": [],\n            \"uuid\": \"b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2\"\n        }\n    ],\n    \"hash\": \"015a198ef7f44f5e19aeee0c127af5e0fdc1862da849ed87f70ec7138c6055d1\",\n    \"id\": \"\",\n    \"nonce\": \"BQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n    \"success\": \"true\",\n    \"version\": \"2.8.0\"\n}"
+        },
+        {
+          "send": "{\"action\":\"get-logins\",\"message\":\"JqMJxAXUgF6FMWkqtHUqXP3F4tQ2ADu+bvykB5VG6iSKJRaM5ul+H6u9pStS+WR+oKjfE4eS0nJqZaZ159QHwqPLb0IYbXspIb27NMSzcAmZ0WIJc996L8iQ4iE7LoM49SMmBS+5Y6TBI6LO7TS3CSBowWXr4enuD7VBOx9dSjhAsyBiakefJHdmOGMAnkjD1eDJmQleCKOxLbD9\",\"nonce\":\"BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"clientID\":\"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ\"}",
+          "plain": "{\"action\":\"get-logins\",\"url\":\"https://other.example.test\",\"keys\":[{\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}]}"
+        },
+        {
+          "receive": "{\"action\":\"database-unlocked\"}"
+        },
+        {
+          "receive": "{\"action\":\"get-logins\",\"message\":\"a9pJFywoXhtQmYcJtoG5jNSbZGPL7YYP7AqVaBr+LMQHQR/0hvxLnfIRLZEzc4RBDo3jsgFPbSyCYmoot+5BTvzXiAcSI+9kEXhraJQia/wCYc6u1D3DjFv33bGS4+s10gw9CT1mJfUWRoMhHwM27iV35fRXD8VODBe/Frss2djj9bMz2+qEYnKL9uAJbOcLC6T7YmTLSrnW/y5VNf2vgUfkJ2PsesVFf7FFAI8mwgcIrATWhUN12WF2STyL3tZjylov3CUfZYu+uQZqzaEGelD85h48nQSjNg7zm50K8nR+4yAeDr3n9O8HOQx5FLIvtxFFITRutaE1XXurSP7zSp+xvsEa8qpi3ks2tMYhQ8R8+9qsO7Z2dbqX7zBzsrbsUAZlORep9k54TxqavYnSlWcV1u3pcstc9vlSLRMtlMrAUwU1LNgte81/8haLsh5l/nFBJAt7YSN/IsRD0aXbMSfetSyPLsYf6St6/PADOQbwbEcxz0HD1IttbsWmYO4UDkjHeFcTRN7LOSwfqAW0ngkqlO2FtnyNglXtYsZwfLhrhCTWyX+ItXKNclhUkUBUvKakVBdA1eQZySqxVMUSM9BH/BBipPcmFsvLMfEFFhDR/4MC2IzHdlGPMt49bWrl8Y/5rI0ot9T56T8=\",\"nonce\":\"BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+          "plain": "{\n    \"count\": 1,\n    \"entries\": [\n        {\n            \"group\": \"Root\",\n            \"login\": \"bob\",\n            \"name\": \"Shared login\",\n            \"password\": \"fake-password-2\",\n            \"stringFields\": [],\n            \"uuid\": \"b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2\"\n        }\n    ],\n    \"hash\": \"015a198ef7f44f5e19aeee0c127af5e0fdc1862da849ed87f70ec7138c6055d1\",\n    \"id\": \"\",\n    \"nonce\": \"BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n    \"success\": \"true\",\n    \"version\": \"2.8.0\"\n}"
+        }
+      ],
+      "expect": {
+        "ok": [
+          {
+            "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "name": "Example login",
+            "username": "alice",
+            "hosts": [
+              "login.example.test"
+            ],
+            "revision": 1
+          },
+          {
+            "id": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+            "name": "Shared login",
+            "username": "bob",
+            "hosts": [
+              "login.example.test",
+              "other.example.test"
+            ],
+            "revision": 1
+          }
+        ]
+      }
+    },
+    {
+      "about": "get: asks the item's first host again",
+      "call": "get",
+      "id": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "messages": [
+        {
+          "send": "{\"action\":\"get-logins\",\"message\":\"+Wols71JFoJCkRahaKO98KFk98e5570qmmPKtDgyG12mR4GLXyBHBwN4/dylYE7mH76LnLKvKV2dflgffIfAQFKt7cJLMp9MpxVB0+LhTKJqmE54v4OahEvNTm24E93U+PBH6siEJUosP1urL0dDJMKioWqABkB+Z7lvZls3KIUsMKDxyqStrFt+IBtDBi5SwC2lrzNBVsvxETJC\",\"nonce\":\"CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"clientID\":\"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ\"}",
+          "plain": "{\"action\":\"get-logins\",\"url\":\"https://login.example.test\",\"keys\":[{\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}]}"
+        },
+        {
+          "receive": "{\"action\":\"get-logins\",\"message\":\"oVBy9c4SA/HxtoeEdDC2HTJa9i+3r9pr6G996K4XstbG+w2oby7CswwXHPfoBwO0t8Jk/GhCHNL8OTxgZVXoNKU0TrrkR7cMwKAb9+gz+8ywZy7BMy2483bykzUgQnmixveSdU8Dr+4+Jmue8aIUaWs9NiNAu6v+whD9Kv9ARgEUu1fm0rRylG75M7yhnkcnjFB0H5INC1N3yqacdE/sqnF+lZDfNlE1LuGLztG+Er9ddmnETfBJfAm1dF7xARIRhH+BAlqMGE6Mq71JAbq7SzD7j9jC2uY/5pPDPYcsrzOQW80HIigkx+Oyuekc5qQTgu63ef2qOdJDSacCNZ6C0hJvFrFhDEqKzFEc4YtagypoJGWNixkh1AyZx+jh+d0iGKAgDqsLeFUAByOVvzUAgh5qP4akWebjeZ30T9kcIU1eN9D1PEl/UHuDaMIwTonb5YGsNH6bdwYF0Ca7fZ05y5L8cYjZjjBquLPp4yWVQ9WXa0Z7rRylCzmgbAy+W14FPmXDTyLORaav7cOlpxHxsl3HY55Q7QXdQOycjFLh2OZD/4wbRWIUGv3J6jkThfOUQPV5rBTrEN2YEkVz1qIOz/GHdgCr3rrBMurXGpZ8+0yRM17nuGAXQUEex0r+moMeX4js6uCn2sd4oryrro7vT9m7heTUDW2IEKSENFVf63CMrY+RYXMXTlNgNX5R2Jd5mR2/XBBCgzZnV/mNOlv5VPR/Ue9HWjQUq8XSXSBcuQUeF2E5UVb7QiQzEsI4881QMFwzX6PVIWQgbsXf2YfacLi5VB2KhICq3RqiyH2v73zUMKYYavWVm3d2iICzemYGia3+xXEEdI1I78eeRNbdChcBYBlWzIHsqsFbo1QSs6NFJe6xobiq6kdjv5c0Jb+PBjvp/ilKYjOgugLC9fmvUn+tgCZ/8yQdlyk9tW5Ff13m0ZF8CNQAtRNvvqWmu1n+wh77ThAhxDW4+TQiLBE1GMkQ\",\"nonce\":\"CQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+          "plain": "{\n    \"count\": 2,\n    \"entries\": [\n        {\n            \"group\": \"Root\",\n            \"login\": \"alice\",\n            \"name\": \"Example login\",\n            \"password\": \"fake-password-1\",\n            \"stringFields\": [],\n            \"uuid\": \"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\"\n        },\n        {\n            \"group\": \"Root\",\n            \"login\": \"bob\",\n            \"name\": \"Shared login\",\n            \"password\": \"fake-password-2\",\n            \"stringFields\": [],\n            \"uuid\": \"b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2\"\n        }\n    ],\n    \"hash\": \"015a198ef7f44f5e19aeee0c127af5e0fdc1862da849ed87f70ec7138c6055d1\",\n    \"id\": \"\",\n    \"nonce\": \"CQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n    \"success\": \"true\",\n    \"version\": \"2.8.0\"\n}"
+        }
+      ],
+      "expect": {
+        "ok": "fake-password-2"
+      }
+    },
+    {
+      "about": "list while locked: unavailable, and the session is dropped",
+      "call": "list",
+      "messages": [
+        {
+          "send": "{\"action\":\"get-logins\",\"message\":\"pvK8tV4xsgExSLo4dODulF6kt5CIne4LjbSwNPw1wvA29ILJsi+TFSKv+27a5hcsKYmqYHAgVPolaZ/urTohltT3t6N4KiioUOJcA1PjzwhDrTH0Mgg1e6DuBFKEczDt1q3PFL9s/BbDlSoec7tCdujXg4N2nZxySezxaccEE4fslETJFJrYTvYVj5UDJnwYyALhCIPN/Wy2MW6Q\",\"nonce\":\"CgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"clientID\":\"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ\"}",
+          "plain": "{\"action\":\"get-logins\",\"url\":\"https://login.example.test\",\"keys\":[{\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}]}"
+        },
+        {
+          "receive": "{\"action\":\"get-logins\",\"error\":\"Database not opened\",\"errorCode\":\"1\"}"
+        }
+      ],
+      "expect": {
+        "error": "unavailable"
+      }
+    },
+    {
+      "about": "watch from 0: a new session, test-associate; A's password changed, B left other.example.test",
+      "call": "watch",
+      "cursor": 0,
+      "messages": [
+        {
+          "send": "{\"action\":\"change-public-keys\",\"publicKey\":\"WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns=\",\"nonce\":\"/v8HBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\"clientID\":\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK\"}"
+        },
+        {
+          "receive": "{\"action\":\"change-public-keys\",\"nonce\":\"//8HBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\"publicKey\":\"YFpyXSpK3+6xop4X7dYhwbdZPujNvESsbEq24vgF0jw=\",\"success\":\"true\",\"version\":\"2.8.0\"}"
+        },
+        {
+          "send": "{\"action\":\"test-associate\",\"message\":\"q494vOjGFf92TWwSxa3eG0lElml1jJm1a7xZyxZreC59s+CPGhOMW4dy1oPTfQYeP6Mnz7SndlugXEq2EAxWF/PoMpL614c2uLxZjhuCa/91kmYgjiwvMt31pRAk4bA75bNEWvbiR/ef9onaZ4yKr649\",\"nonce\":\"AAAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\"clientID\":\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK\"}",
+          "plain": "{\"action\":\"test-associate\",\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}"
+        },
+        {
+          "receive": "{\"action\":\"test-associate\",\"message\":\"94xj4RlfybDFLSOPkq6/eo197ExiXJV1CWhbv9I2T+svtTFwsm0sqrckidIuI1Sg/6Um3jv7EykTsQ7YPbcbDYwFm2OVrUdNdlsvJa4qwEa5Bx8qXM5bTKqK93qpIV1bEeyrnKN0pqVeGwwaTWGdjV0nDU2fzKSeb2s/jp+hTrHG57v/JD9DV2nef4W8Bmh9zK8eT6P9J7gRQfalJ+hUrBGBIqVRIIhZ4Vncu+4G/PEVDfSCsguANsNyNDmcRGUq9i6LGTwQuTiopPQrjYeOad/KeCByFLKHUQQ=\",\"nonce\":\"AQAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\"}",
+          "plain": "{\n    \"hash\": \"015a198ef7f44f5e19aeee0c127af5e0fdc1862da849ed87f70ec7138c6055d1\",\n    \"id\": \"ekeys-test\",\n    \"nonce\": \"AQAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\n    \"success\": \"true\",\n    \"version\": \"2.8.0\"\n}"
+        },
+        {
+          "send": "{\"action\":\"get-logins\",\"message\":\"KU09wTTLW58tiGWlWtjVkN3tG97e+m6h83eeRYJmV5cK5gKVdhmHNCVlh4fpz9K6j1bd3Y7eM7yXv5hugCWmaS+JACXmZFPpR9kxp48MijtnQZT3sKVgXkxp6RfKP/9EDQr9uasdL5jsWtYKarhCKmneD2sbmIgMAlq1Q57flWXDK574pMpEG0VS2YegfJR5+o8JyuYgrTrzR4X3\",\"nonce\":\"AgAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\"clientID\":\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK\"}",
+          "plain": "{\"action\":\"get-logins\",\"url\":\"https://login.example.test\",\"keys\":[{\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}]}"
+        },
+        {
+          "receive": "{\"action\":\"get-logins\",\"message\":\"tSiHh/hgRVWRmbKZFZW7oVAtyM1/SRqNLL2X9slqJdJUIFVk0QhIbhOjxN3zRqlFH92XcDB4HHFoAeH0XyFfWkmA6lEKKnmYxMmmF8NwU0fqQe0mDeU3UfRBO1aLcnm3v+eXz2EYxw4BdvpqoRoL++GX1x0/KmgQMyWhavI8mMo5PEvdwTHJLNwyPBXEGbu7EV3+02F3sRT06+pDr+3+cWqE7uyeGx6CLUDAWl5GPBuepjohTaLIEVzEFd8Yj7W5zEGZsNfy3GD2ItNRsIAMHHmi+5A7aBAnBRwM899/syLgPcckWT/wPTdIEaTY+qZeo4MYziZsJgM+q3p5LeDPs1mmdGldW8diNVPrMh9oXspUGlGMOQeEUwRNQZNI3ZlJKzk9cITuxZKoWXWiPjS/uIaTSfv7ZjkGGkfbZkGVFnbKFvWPzqQuDOpR3zlrl02cemwPQDsVVMbHw9w/dJhaSCtC8gB+ZLenl1ni01BZwoionr6ojnJgS8jkbx/1cfAxEBzEZB3YDfahfRZ9g8mA81G/dUj3n4nvDxi1BpS1rrLlvE4ZcYZwugNOBr4XtUYgdQ8JmbPpxxaGJK42DAAUCF+Chi0HF6sw5motzYC20Od09dgRPde9MUF6XtzbJu3380f3AnzvoGZU7xei+voX8HeaA5PICsL52ZJMjyApfMGMi6hWrjgxK4gBWGpsVZlT9fN2B1vfJMTgLZhozetRd6xhrDOyUUtefyQlrLzPmx58MPvlPkaqxg0zUuPZzzcXq61kxrZv4I0Cn2/TCtEgfQz+X8UI4lWUVPd2wanXqmCM2t2lxvwE5I4aLo4yAp+w4o//WVqOtDD5uiVlCcrrCB7QVrtMTJyfaVOtsCbUQJx12Lp2MgW0i9R7bcpN5792wZBsskuEP6lVsfUvturoWUxhpSyOCmBmG6fv4XZQ77sdxLI/9YDHWN7yt5TWN4O2QF+8EH7lcMkitI0lDL+0XflJ/w==\",\"nonce\":\"AwAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\"}",
+          "plain": "{\n    \"count\": 2,\n    \"entries\": [\n        {\n            \"group\": \"Root\",\n            \"login\": \"alice\",\n            \"name\": \"Example login\",\n            \"password\": \"fake-password-1b\",\n            \"stringFields\": [],\n            \"uuid\": \"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\"\n        },\n        {\n            \"group\": \"Root\",\n            \"login\": \"bob\",\n            \"name\": \"Shared login\",\n            \"password\": \"fake-password-2\",\n            \"stringFields\": [],\n            \"uuid\": \"b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2\"\n        }\n    ],\n    \"hash\": \"015a198ef7f44f5e19aeee0c127af5e0fdc1862da849ed87f70ec7138c6055d1\",\n    \"id\": \"\",\n    \"nonce\": \"AwAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\n    \"success\": \"true\",\n    \"version\": \"2.8.0\"\n}"
+        },
+        {
+          "send": "{\"action\":\"get-logins\",\"message\":\"ZvpwduX2SSXpeJ/k5TJwa7l+3AJRapT9DIJOTfI/M5zUaEqc+rNO44Z5eUeSrHI0C7bfYR1E+mADGZiTDRFPRXSFkDjXXhU2FavGfSyItRvuqlCOpx21Rh5F+O4qqFnHLTekf0QkDi9VRsvD99UnF0Tc0tokiQQvgflKJanO6sT/J2rHL2fNCznAEExHGBRm9b3tg53WLxN4qNvn\",\"nonce\":\"BAAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\"clientID\":\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK\"}",
+          "plain": "{\"action\":\"get-logins\",\"url\":\"https://other.example.test\",\"keys\":[{\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}]}"
+        },
+        {
+          "receive": "{\"action\":\"get-logins\",\"error\":\"No logins found\",\"errorCode\":\"15\"}"
+        }
+      ],
+      "expect": {
+        "ok": {
+          "changes": [
+            {
+              "added": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+            },
+            {
+              "added": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+            },
+            {
+              "updated": [
+                "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+                2
+              ]
+            },
+            {
+              "updated": [
+                "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+                2
+              ]
+            }
+          ],
+          "cursor": 4
+        }
+      }
+    },
+    {
+      "about": "put: read-only, nothing is sent",
+      "call": "put",
+      "messages": [],
+      "expect": {
+        "error": "read_only"
+      }
+    },
+    {
+      "about": "get with a replayed answer: its nonce is not this request's, refused",
+      "call": "get",
+      "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "messages": [
+        {
+          "send": "{\"action\":\"get-logins\",\"message\":\"WhyjplJRxyA4Zk4hNmMUX273V1aOxcTy+AfMjK38SI048ZYmvwBv82ywKF3bjhE8BPkJHu8jIArWsnctlWZROMnOE4WPti2F6Pfhm63h1RQlhudWmKu0iwsmqFuYXyDJM+Bg83nNIfgb94u7GI/R3HE/BD8526YyV2JMJw9+mgs0aGch4HpGSgYriTnHOUMRRCASyomJJ+N3BMjK\",\"nonce\":\"BgAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\",\"clientID\":\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK\"}",
+          "plain": "{\"action\":\"get-logins\",\"url\":\"https://login.example.test\",\"keys\":[{\"id\":\"ekeys-test\",\"key\":\"Z13VdO13iTELPS52gfN5C0ZsdzsVIf7PNld5WDcepS8=\"}]}"
+        },
+        {
+          "receive": "{\"action\":\"get-logins\",\"message\":\"tSiHh/hgRVWRmbKZFZW7oVAtyM1/SRqNLL2X9slqJdJUIFVk0QhIbhOjxN3zRqlFH92XcDB4HHFoAeH0XyFfWkmA6lEKKnmYxMmmF8NwU0fqQe0mDeU3UfRBO1aLcnm3v+eXz2EYxw4BdvpqoRoL++GX1x0/KmgQMyWhavI8mMo5PEvdwTHJLNwyPBXEGbu7EV3+02F3sRT06+pDr+3+cWqE7uyeGx6CLUDAWl5GPBuepjohTaLIEVzEFd8Yj7W5zEGZsNfy3GD2ItNRsIAMHHmi+5A7aBAnBRwM899/syLgPcckWT/wPTdIEaTY+qZeo4MYziZsJgM+q3p5LeDPs1mmdGldW8diNVPrMh9oXspUGlGMOQeEUwRNQZNI3ZlJKzk9cITuxZKoWXWiPjS/uIaTSfv7ZjkGGkfbZkGVFnbKFvWPzqQuDOpR3zlrl02cemwPQDsVVMbHw9w/dJhaSCtC8gB+ZLenl1ni01BZwoionr6ojnJgS8jkbx/1cfAxEBzEZB3YDfahfRZ9g8mA81G/dUj3n4nvDxi1BpS1rrLlvE4ZcYZwugNOBr4XtUYgdQ8JmbPpxxaGJK42DAAUCF+Chi0HF6sw5motzYC20Od09dgRPde9MUF6XtzbJu3380f3AnzvoGZU7xei+voX8HeaA5PICsL52ZJMjyApfMGMi6hWrjgxK4gBWGpsVZlT9fN2B1vfJMTgLZhozetRd6xhrDOyUUtefyQlrLzPmx58MPvlPkaqxg0zUuPZzzcXq61kxrZv4I0Cn2/TCtEgfQz+X8UI4lWUVPd2wanXqmCM2t2lxvwE5I4aLo4yAp+w4o//WVqOtDD5uiVlCcrrCB7QVrtMTJyfaVOtsCbUQJx12Lp2MgW0i9R7bcpN5792wZBsskuEP6lVsfUvturoWUxhpSyOCmBmG6fv4XZQ77sdxLI/9YDHWN7yt5TWN4O2QF+8EH7lcMkitI0lDL+0XflJ/w==\",\"nonce\":\"AwAIBwcHBwcHBwcHBwcHBwcHBwcHBwcH\"}"
+        }
+      ],
+      "expect": {
+        "error": "unavailable"
+      }
+    }
+  ]
+}
