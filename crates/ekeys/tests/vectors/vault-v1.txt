@@ -1,0 +1,9 @@
+# Sealed values of the local vault, version 1 (crates/ekeys/src/vault/seal.rs).
+# One line per vector: where | revision | kind | plaintext | item key | ciphertext with tag.
+# Space items: epoch key 40 41 … 5f, team 01…01, id "00112233445566778899aabbccddeeff"
+# (its 32 ASCII bytes). Local items: device seed 20 21 … 3f, same id.
+# Nonce 80 81 … 97 for all. Computed outside this crate (Python: hashlib, PyNaCl).
+item | 1 | 1 | 6768705f666978747572655f746f6b656e5f30303031 | e7c5fd3af67e47d18658b215ac3d13c3628182122ace1acd8f36f95312d52975 | 189c5320ab23315af2647d1f4268844e64afa42ef69dda7d5a219affd356a4eba6d305471e22
+item | 2 | 1 | 6768705f666978747572655f746f6b656e5f30303032 | b31dc94fa3d2025dcf937fc77b5a3eb49bf43676a4f15b6ecc6441ca4c8b888c | d5f31bb56d06a51ce865df67ad16f9db910e02fe5761af78f6686e98681851867b91e47de39b
+item | 1 | 2 | 9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60 | e7c5fd3af67e47d18658b215ac3d13c3628182122ace1acd8f36f95312d52975 | e29592e222b7134e3d9252b4a4ebc3ef4eb95177bd9e1c4e84d940149bade1b9dabf73f2ffb564582a68b4d35b8caca6
+local | 1 | 5 | 313131312d323232320a333333332d34343434 | ac2ce0bf9e9400e6a4bbe20844f175836783c14a15296b9f20d49d00f5094745 | 2bf02d9d63c9097fb0f77783c8ff4d66ea3ab1e2bc5414660394be1f687b35f3fad208

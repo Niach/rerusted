@@ -1,0 +1,47 @@
+{
+  "about": "The policy every other fixture of ekeys runs under, and its decisions on the items of items.json. `expect` is allow, prompt or deny:<reason>. `lists` is what list shows each asker, by name.",
+  "rules": [
+    { "items": ["*"], "who": ["device:*"], "actions": ["*"] },
+    { "items": ["name:github-token"], "who": ["agent:*"], "where": ["remote:github.com/Niach/*"], "actions": ["use"] },
+    { "items": ["name:github-token"], "who": ["agent:*"], "actions": ["reveal"] },
+    { "items": ["label:deploy"], "who": ["agent:*"], "actions": ["sign"], "prompt": true },
+    { "items": ["name:gitlab-login"], "who": ["agent:*"], "where": ["host:*.example.com"], "actions": ["use"], "prompt": true },
+    { "items": ["label:ci"], "who": ["ci:Niach/rerusted/*"], "where": ["host:registry.example.com", "sink:env"], "actions": ["use", "present"] },
+    { "effect": "deny", "items": ["label:ci"], "who": ["ci:*/pull-request"], "actions": ["*"] },
+    { "items": ["kind:totp"], "who": ["app:authenticator"], "actions": ["totp"] },
+    { "effect": "deny", "items": ["*"], "who": ["agent:untrusted-*"], "actions": ["*"] }
+  ],
+  "cases": [
+    { "who": "device:mint", "action": "use", "item": "github-token", "where": "host:github.com", "expect": "allow" },
+    { "who": "device:mint", "action": "put", "item": "github-token", "expect": "allow" },
+    { "who": "agent:s1", "action": "use", "item": "github-token", "where": "remote:https://github.com/Niach/rerusted.git", "expect": "allow" },
+    { "who": "agent:s1", "action": "use", "item": "github-token", "where": "remote:git@github.com:evil/repo.git", "expect": "deny:no_rule" },
+    { "who": "agent:s1", "action": "use", "item": "github-token", "expect": "deny:no_rule" },
+    { "who": "agent:s1", "action": "use", "item": "github-token", "where": "host:github.com", "expect": "deny:no_rule" },
+    { "who": "agent:s1", "action": "put", "item": "github-token", "expect": "deny:no_rule" },
+    { "who": "agent:s1", "action": "reveal", "item": "github-token", "expect": "allow" },
+    { "who": "agent:untrusted-7", "action": "use", "item": "github-token", "where": "remote:github.com/Niach/rerusted", "expect": "deny:denied_by_rule" },
+    { "who": "agent:s1", "action": "sign", "item": "deploy-key", "expect": "prompt" },
+    { "who": "repo:Niach/rerusted", "action": "sign", "item": "deploy-key", "expect": "deny:no_rule" },
+    { "who": "agent:s1", "action": "use", "item": "gitlab-login", "where": "host:gitlab.example.com", "expect": "prompt" },
+    { "who": "agent:s1", "action": "use", "item": "gitlab-login", "where": "host:GITLAB.Example.COM", "expect": "prompt" },
+    { "who": "agent:s1", "action": "use", "item": "gitlab-login", "where": "host:example.com", "expect": "deny:no_rule" },
+    { "who": "ci:Niach/rerusted/test", "action": "use", "item": "ci-deploy-token", "where": "host:registry.example.com", "expect": "allow" },
+    { "who": "ci:Niach/rerusted/test", "action": "present", "item": "ci-deploy-token", "where": "sink:env", "expect": "allow" },
+    { "who": "ci:Niach/rerusted/test", "action": "present", "item": "ci-deploy-token", "where": "sink:log", "expect": "deny:no_rule" },
+    { "who": "ci:Niach/rerusted/pull-request", "action": "use", "item": "ci-deploy-token", "where": "host:registry.example.com", "expect": "deny:denied_by_rule" },
+    { "who": "ci:other/repo/test", "action": "use", "item": "ci-deploy-token", "where": "host:registry.example.com", "expect": "deny:no_rule" },
+    { "who": "app:authenticator", "action": "totp", "item": "aws-totp", "expect": "allow" },
+    { "who": "app:discord", "action": "totp", "item": "aws-totp", "expect": "deny:no_rule" },
+    { "who": "device:mint", "action": "reveal", "item": "recovery-codes", "expect": "allow" }
+  ],
+  "lists": [
+    { "who": "device:mint", "expect": ["aws-totp", "ci-deploy-token", "deploy-key", "github-token", "gitlab-login", "recovery-codes"] },
+    { "who": "agent:s1", "expect": ["deploy-key", "github-token", "gitlab-login"] },
+    { "who": "agent:untrusted-7", "expect": [] },
+    { "who": "ci:Niach/rerusted/test", "expect": ["ci-deploy-token"] },
+    { "who": "ci:Niach/rerusted/pull-request", "expect": [] },
+    { "who": "app:authenticator", "expect": ["aws-totp"] },
+    { "who": "app:discord", "expect": [] }
+  ]
+}

@@ -1,0 +1,115 @@
+// Keys (#RUST-48): the provider interface as a WIT world, one to one with
+// the `Provider` trait in src/provider.rs. A provider can be native (the
+// trait), a WASM component (this world) or an MCP server (the same calls
+// as tools). Not compiled yet: the native trait is the reference, and
+// tests/wit.rs checks that both name the same calls and fields.
+
+package rerusted:ekeys@0.1.0;
+
+interface types {
+    enum kind { login, token, ssh-key, signing-key, totp, note }
+
+    variant scope {
+        local,
+        user,
+        // The team's id, 32 bytes.
+        team(list<u8>),
+    }
+
+    enum algorithm { sha1, sha256, sha512 }
+
+    record totp-params {
+        digits: u32,
+        period: u64,
+        algorithm: algorithm,
+    }
+
+    // What `list` returns. Never a value.
+    record meta {
+        id: string,
+        provider: string,
+        name: string,
+        kind: kind,
+        scope: scope,
+        hosts: list<string>,
+        remotes: list<string>,
+        labels: list<string>,
+        username: option<string>,
+        public: option<string>,
+        totp: option<totp-params>,
+        revision: u64,
+        updated: u64,
+    }
+
+    // A put: everything but what the provider sets.
+    record draft {
+        name: string,
+        kind: kind,
+        scope: scope,
+        hosts: list<string>,
+        remotes: list<string>,
+        labels: list<string>,
+        username: option<string>,
+        totp: option<totp-params>,
+        // The secret. The host zeroes its copy after the call.
+        value: list<u8>,
+    }
+
+    record put {
+        // None: a new item. Some: the next revision of that item.
+        id: option<string>,
+        draft: draft,
+        now: u64,
+    }
+
+    variant change {
+        added(meta),
+        updated(meta),
+        removed(string),
+    }
+
+    record watch {
+        changes: list<change>,
+        cursor: u64,
+    }
+
+    record scopes {
+        local: bool,
+        user: bool,
+        // None: any team.
+        teams: option<list<list<u8>>>,
+    }
+
+    record info {
+        id: string,
+        name: string,
+        writable: bool,
+        scopes: scopes,
+    }
+
+    variant provider-error {
+        not-found,
+        read-only,
+        scope,
+        shape,
+        unavailable(string),
+    }
+}
+
+interface provider {
+    use types.{info, meta, put, watch, provider-error};
+
+    info: func() -> info;
+    // Metadata of every item. No values.
+    list: func() -> result<list<meta>, provider-error>;
+    // The value of one item. Called only by the core, inside a checked
+    // operation.
+    get: func(id: string) -> result<list<u8>, provider-error>;
+    put: func(put: put) -> result<meta, provider-error>;
+    // What changed since `cursor`; 0 is the beginning.
+    watch: func(cursor: u64) -> result<watch, provider-error>;
+}
+
+world keys-provider {
+    export provider;
+}

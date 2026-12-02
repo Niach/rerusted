@@ -114,6 +114,12 @@ Every decision taken and every open question, each with its date and source issu
 | 2026-11-17 | A team left without an owner by such a mutual revocation may be taken over by the heir, as after an owner's fork. Answered by Danny on the third plan card. | #RUST-45 |
 | 2026-11-17 | The heir is first another device of the former owner's user that is in the team, whatever its rank, the highest role first; only then the longest-standing admin. Answered on the same card. Such a device counts when an owner's operation or one of the user's own devices let it in; one that only an admin admitted does not, because the heir has to be known before the admins' operations are judged. | #RUST-45 |
 | 2026-11-17 | The team log is our own signed log in `identity`; p2panda is not used. #RUST-17 goes ahead as written, on the design of the #RUST-39 spike. | #RUST-3, #RUST-17 |
+| 2026-12-02 | The credential store is called Keys; the crate is `ekeys` and lives in the Rerusted repo, consumed by eDE and Exponential desktop. Answered by Danny on the plan card of session 156f33cd. | #RUST-48 |
+| 2026-12-02 | Keys works P2P only, with no server. A server, when used, relays or backs up sealed blobs and sees neither values nor names; CI and web pages get what they show from a device. Answered on the same card. | #RUST-48 |
+| 2026-12-02 | Provider lookup order: the local vault, then KeePassXC, then Bitwarden (MCP) and the OS keyring. Answered on the same card. | #RUST-48 |
+| 2026-12-02 | The local vault's spaces are team logs: the user space is a team of the user's own devices, a team item lives in its team's log, a local item on the device. Its epoch keys are the log's team keys; `Replica::team_key` hands them to `ekeys`, which derives one key per item revision, so that what the log keeps decrypted in memory is metadata and ciphertext. | #RUST-48 |
+| 2026-12-02 | A removal rotates the epoch through the log; the device that removes re-seals the space's items under the new key and marks them exposed. The removed device keeps what it could read, so exposed values are to be rotated by the person. | #RUST-48 |
+| 2026-12-02 | Policy: default deny, a deny rule beats every allow, an allow without a prompt beats one with. Reveal is for a person only and always asks the sealed prompt. Every attempt is recorded before the value is used; without a record nothing is used. | #RUST-48 |
 
 ## Open questions
 

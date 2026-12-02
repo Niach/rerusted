@@ -1,0 +1,15 @@
+{
+  "about": "Git remotes and what they normalise to: host (lower case) / path, without scheme, user, port, `.git` or a trailing slash.",
+  "cases": [
+    ["https://github.com/Niach/rerusted.git", "github.com/Niach/rerusted"],
+    ["https://github.com/Niach/rerusted", "github.com/Niach/rerusted"],
+    ["https://github.com/Niach/rerusted/", "github.com/Niach/rerusted"],
+    ["git@github.com:Niach/rerusted.git", "github.com/Niach/rerusted"],
+    ["ssh://git@github.com/Niach/rerusted.git", "github.com/Niach/rerusted"],
+    ["ssh://git@github.com:22/Niach/rerusted", "github.com/Niach/rerusted"],
+    ["https://user:pw@GitHub.com:443/Niach/rerusted.git", "github.com/Niach/rerusted"],
+    ["git://gitlab.example.com/group/sub/project.git", "gitlab.example.com/group/sub/project"],
+    ["github.com/Niach/rerusted", "github.com/Niach/rerusted"],
+    ["https://github.com", "github.com"]
+  ]
+}

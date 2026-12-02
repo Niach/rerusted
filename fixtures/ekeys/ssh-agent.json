@@ -1,0 +1,21 @@
+{
+  "about": "The ssh-agent protocol (draft-ietf-sshm-ssh-agent) over the item deploy-key of items.json, asked by device:mint under policy.json. Each message with its u32 length. Computed outside the crate (Python: PyNaCl).",
+  "key": {
+    "item": "deploy-key",
+    "blob": "0000000b7373682d6564323535313900000020d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+  },
+  "exchanges": [
+    { "about": "REQUEST_IDENTITIES -> IDENTITIES_ANSWER: one key, its name as the comment",
+      "request": "000000010b",
+      "response": "0000004a0c00000001000000330000000b7373682d6564323535313900000020d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a0000000a6465706c6f792d6b6579" },
+    { "about": "SIGN_REQUEST for the data \"ssh-session-data-fixture\" -> SIGN_RESPONSE",
+      "request": "000000580d000000330000000b7373682d6564323535313900000020d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a000000187373682d73657373696f6e2d646174612d6669787475726500000000",
+      "response": "000000580e000000530000000b7373682d65643235353139000000405e264535fd0f8eec748664501ca4ddb19fdbfe3c167490b884be83a2bd056eaa609e042022a5fbadef61145ff42bb4eca807deb1750ad0202a2a4b529a200904" },
+    { "about": "ADD_IDENTITY (17) is refused: keys are added through put",
+      "request": "0000000111",
+      "response": "0000000105" },
+    { "about": "SIGN_REQUEST for a key Keys does not hold -> FAILURE",
+      "request": "000000580d000000330000000b7373682d65643235353139000000200000000000000000000000000000000000000000000000000000000000000000000000187373682d73657373696f6e2d646174612d6669787475726500000000",
+      "response": "0000000105" }
+  ]
+}
