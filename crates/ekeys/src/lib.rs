@@ -12,6 +12,8 @@
 //!   audit. It keeps no value between calls.
 //! - [`vault`]: the local vault, end-to-end encrypted, synced P2P as the
 //!   signed team log of `identity`.
+//! - [`keepassxc`]: logins from a running KeePassXC, read-only, through
+//!   its browser-integration protocol.
 //! - [`consumers`]: a git credential helper and an ssh-agent.
 //!
 //! Secrets are used, never read: a consumer asks the core to use a key for
@@ -22,6 +24,7 @@ pub mod audit;
 pub mod consumers;
 mod hex;
 pub mod item;
+pub mod keepassxc;
 mod keys;
 pub mod policy;
 pub mod provider;
